@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Birthday Avni ❤️</title>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body{
+      height:100vh;
+      overflow:hidden;
+      background: linear-gradient(to top, #ffd6e7, #fff0f5);
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      position:relative;
+    }
+
+    .container{
+      text-align:center;
+      z-index:2;
+      padding:20px;
+    }
+
+    h1{
+      font-size:55px;
+      color:#ff4f8b;
+      animation: glow 2s infinite alternate;
+    }
+
+    h2{
+      margin-top:10px;
+      color:#d63384;
+      font-size:28px;
+    }
+
+    p{
+      margin-top:20px;
+      color:#7a3b5d;
+      font-size:18px;
+      line-height:1.7;
+      max-width:700px;
+    }
+
+    .btn{
+      margin-top:35px;
+      padding:15px 35px;
+      border:none;
+      border-radius:40px;
+      background:#ff4f8b;
+      color:white;
+      font-size:18px;
+      cursor:pointer;
+      transition:0.4s;
+      box-shadow:0 5px 20px rgba(255,79,139,0.4);
+    }
+
+    .btn:hover{
+      transform:scale(1.08);
+      background:#ff2f73;
+    }
+
+    @keyframes glow{
+      from{
+        text-shadow:0 0 10px #ff8ab5;
+      }
+      to{
+        text-shadow:0 0 25px #ff2f73;
+      }
+    }
+
+    /* Floating Hearts */
+    .heart{
+      position:absolute;
+      color:#ff6fa5;
+      font-size:20px;
+      animation: float 6s linear infinite;
+      opacity:0.7;
+    }
+
+    @keyframes float{
+      0%{
+        transform:translateY(100vh) scale(0.5);
+      }
+      100%{
+        transform:translateY(-120vh) scale(1.2);
+      }
+    }
+
+    /* Teddy & Flowers */
+    .emoji{
+      position:absolute;
+      font-size:35px;
+      opacity:0.9;
+    }
+
+    .t1{ top:10%; left:10%; }
+    .t2{ top:20%; right:12%; }
+    .f1{ bottom:20%; right:15%; }
+    .f2{ top:70%; left:15%; }
+
+    /* Girl Image */
+    .girl{
+      position:absolute;
+      left:0;
+      bottom:0;
+      width:320px;
+      z-index:1;
+    }
+
+    /* Popup */
+    .popup{
+      position:fixed;
+      top:50%;
+      left:50%;
+      transform:translate(-50%, -50%) scale(0);
+      background:white;
+      padding:35px;
+      border-radius:25px;
+      box-shadow:0 10px 40px rgba(0,0,0,0.2);
+      text-align:center;
+      transition:0.4s;
+      z-index:10;
+    }
+
+    .popup.active{
+      transform:translate(-50%, -50%) scale(1);
+    }
+
+    .popup h3{
+      color:#ff4f8b;
+      font-size:30px;
+    }
+
+    .popup p{
+      margin-top:15px;
+      font-size:18px;
+      color:#555;
+    }
+
+    .closeBtn{
+      margin-top:20px;
+      padding:10px 25px;
+      border:none;
+      background:#ff4f8b;
+      color:white;
+      border-radius:25px;
+      cursor:pointer;
+    }
+
+    @media(max-width:768px){
+      h1{
+        font-size:38px;
+      }
+
+      .girl{
+        width:220px;
+      }
+
+      p{
+        font-size:16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <audio id="bgMusic" src="birthday.mp3"></audio>
+
+  <div class="heart" style="left:5%; animation-delay:0s;">💖</div>
+  <div class="heart" style="left:20%; animation-delay:2s;">💕</div>
+  <div class="heart" style="left:40%; animation-delay:4s;">💗</div>
+  <div class="heart" style="left:65%; animation-delay:1s;">💞</div>
+  <div class="heart" style="left:85%; animation-delay:3s;">❤️</div>
+
+  <div class="emoji t1">🧸</div>
+  <div class="emoji t2">🧸</div>
+  <div class="emoji f1">🌸</div>
+  <div class="emoji f2">🌷</div>
+
+  <div class="container">
+    <h1>Happy Birthday Avni 🎂</h1>
+
+    <h2>From Your Bestie Siddhant 💖</h2>
+
+    <p>
+      Dear Avni, <br><br>
+      Wishing you lots of happiness, smiles and beautiful memories on your special day.  
+      May your life always stay colorful, bright and full of success.  
+      Thank you for being such an amazing best friend ✨
+    </p>
+
+    <button class="btn" onclick="showPopup()">
+      Click Me 🎁
+    </button>
+  </div>
+
+  <img src="avni.png" class="girl" alt="Girl Image">
+  
+  <div class="popup" id="popup">
+    <h3>✨ Surprise ✨</h3>
+
+    <p>
+      Avni, you are truly special 🌸<br>
+      Keep smiling forever 💖<br><br>
+      — Siddhant
+    </p>
+
+    <button class="closeBtn" onclick="closePopup()">
+      Close
+    </button>
+  </div>
+
+  <script>
+    function showPopup(){
+      // Popup active karega
+      document.getElementById("popup").classList.add("active");
+      
+      // Music play karega (Make sure aapke folder mein birthday.mp3 naam ki file ho)
+      document.getElementById("bgMusic").play(); 
+      
+      // Mast confetti/patakhe wala burst effect chalega
+      confetti({
+        particleCount: 150,
+        spread: 80,
+        origin: { y: 0.6 }
+      });
+    }
+
+    function closePopup(){
+      // Popup ko close karne ke liye function wapas add kar diya hai
+      document.getElementById("popup").classList.remove("active");
+    }
+  </script>
+
+</body>
+</html>
